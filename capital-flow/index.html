@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>资金流动观察站 - A股/美股实时资金流向</title>
+<meta name="description" content="实时追踪A股、美股板块资金流向，动态桑基图可视化">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">资金流动观察站</div>
+      <div class="market-tabs">
+        <button class="tab active" data-market="a-share">A股</button>
+        <button class="tab" data-market="us">美股</button>
+      </div>
+      <div class="refresh-info">
+        <span class="dot"></span>
+        <span id="update-time">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Time axis -->
+    <div class="time-axis-container">
+      <div class="legend-row">
+        <div class="legend-item"><span class="dot-gray"></span>初始状态（灰色）</div>
+        <div class="legend-item"><span class="dot-green"></span>资金流出（绿）</div>
+        <div class="legend-item"><span class="dot-red"></span>资金流入（红）</div>
+        <div class="legend-item"><span class="dot-gray2"></span>市场离场</div>
+      </div>
+      <div class="time-line" id="time-line"></div>
+    </div>
+
+    <!-- Main chart -->
+    <main class="main-chart" id="main-chart"></main>
+
+    <!-- Footer stats -->
+    <footer class="footer-stats">
+      <div class="stat-card">
+        <div class="stat-label">市场离场</div>
+        <div class="stat-value" id="market-exit">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">总成交额</div>
+        <div class="stat-value" id="total-volume">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">上涨板块</div>
+        <div class="stat-value up" id="up-sectors">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">下跌板块</div>
+        <div class="stat-value down" id="down-sectors">--</div>
+      </div>
+    </footer>
+
+    <!-- Data source note -->
+    <div class="data-note">
+      数据来源：东方财富 / Yahoo Finance（模拟演示数据，仅供学习参考）
+    </div>
+  </div>
+
+  <!-- Config panel for GitHub Pages share -->
+  <div class="share-bar">
+    <span>GitHub Pages 可直接分享本页链接</span>
+    <button id="copy-link">复制链接</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
